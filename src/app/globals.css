@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* Theme tokens. Dark is the default; light is opt-in through the toggle. */
+:root {
+  color-scheme: dark;
+  --bg: #0b0d10;
+  --surface: #11151a;
+  --raised: #181d23;
+  --line: rgb(255 255 255 / 0.09);
+  --line-strong: rgb(255 255 255 / 0.2);
+  --text: #eceff1;
+  --muted: #9ea8b1;
+  --accent: #8fd0c4;
+  --accent-ink: #0a1513;
+  --accent-soft: rgb(143 208 196 / 0.1);
+  --glow: rgb(143 208 196 / 0.11);
+  --danger: #f0a197;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f8f8;
+  --surface: #ffffff;
+  --raised: #edf1f1;
+  --line: rgb(16 28 32 / 0.12);
+  --line-strong: rgb(16 28 32 / 0.28);
+  --text: #11181c;
+  --muted: #51606a;
+  --accent: #17675b;
+  --accent-ink: #ffffff;
+  --accent-soft: rgb(23 103 91 / 0.08);
+  --glow: rgb(23 103 91 / 0.1);
+  --danger: #a93226;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+/* Hero backdrop: a dot grid that fades out, under one slow-moving light. */
+.hero-grid {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 75% 65% at 65% 25%, #000 5%, transparent 75%);
+  opacity: 0.55;
+}
+
+.hero-glow {
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(-14%, 10%, 0) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 74rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
